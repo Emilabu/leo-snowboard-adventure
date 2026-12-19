@@ -23,6 +23,7 @@ function persist(): void {
   audio.setSfx(save.sfx);
   audio.setMusic(save.music);
   speech.enabled = save.voice;
+  if (!save.voice) speech.stop();
   game.applySave(save);
 }
 
@@ -32,6 +33,7 @@ function speak(text: string): void {
 
 function unlock(): void {
   audio.unlock();
+  speech.unlock();
 }
 
 function goHome(): void {
@@ -186,6 +188,10 @@ window.addEventListener("pointerup", (e) => {
   lastTap = now;
   dragId = null;
 });
+
+for (const ev of ["touchstart", "touchend", "click", "keydown"] as const) {
+  window.addEventListener(ev, () => unlock(), { passive: true, capture: true });
+}
 
 window.addEventListener("pointercancel", () => {
   dragId = null;
